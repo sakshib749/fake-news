@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Button</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        #log { background: #f0f0f0; padding: 10px; margin-top: 20px; white-space: pre-wrap; font-family: monospace; min-height: 200px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Button Test</h1>
+    
+    <input type="text" id="textInput" placeholder="Enter text" value="This is a test" style="width: 100%; padding: 10px; margin: 10px 0;">
+    
+    <button id="analyzeBtn">Click Me - Analyze</button>
+    
+    <h2>Console Output:</h2>
+    <div id="log">Waiting for button click...</div>
+
+    <script>
+        const log = document.getElementById('log');
+        const button = document.getElementById('analyzeBtn');
+        const textInput = document.getElementById('textInput');
+
+        // Override console.log to capture output
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            log.textContent += '\n' + args.join(' ');
+            log.scrollTop = log.scrollHeight;
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✓ DOM Loaded');
+            console.log('✓ Button element:', button);
+            console.log('✓ Button ID:', button?.id);
+            
+            if (!button) {
+                console.log('✗ Button not found!');
+                return;
+            }
+
+            console.log('✓ Attaching click handler...');
+            button.addEventListener('click', (e) => {
+                console.log('🔴 BUTTON CLICKED!');
+                console.log('Event:', e);
+                console.log('Text input value:', textInput.value);
+            });
+            
+            console.log('✓ Handler attached');
+        });
+
+        // Also try direct onclick
+        window.testClick = function() {
+            console.log('✓ Direct click function called');
+        };
+    </script>
+</body>
+</html>

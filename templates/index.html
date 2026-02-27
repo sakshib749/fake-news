@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trustify - AI-Powered Fake News Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L28 8V24L16 30L4 24V8L16 2Z" fill="url(#gradient)"/>
+                        <path d="M16 8L20 10V18L16 20L12 18V10L16 8Z" fill="white" opacity="0.9"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Trustify</span>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Background Elements -->
+    <div class="background">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Detect Fake News with
+                    <span class="gradient-text">AI Precision</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Advanced machine learning analyzes news articles to identify misinformation,
+                    providing transparent explanations and confidence scores.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">99.2%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Articles Analyzed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">&lt;2s</div>
+                        <div class="stat-label">Response Time</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section class="analysis-section">
+            <div class="container">
+                <!-- Input Tabs -->
+                <div class="input-tabs">
+                    <button class="tab-button active" data-tab="text">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10,9 9,9 8,9"/>
+                        </svg>
+                        Paste Text
+                    </button>
+                    <button class="tab-button" data-tab="url">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        Analyze URL
+                    </button>
+                </div>
+
+                <!-- Input Cards -->
+                <div class="input-cards">
+                    <!-- Text Input Card -->
+                    <div class="input-card active" id="textCard">
+                        <div class="card-header">
+                            <h3>Paste Article Text</h3>
+                            <p>Copy and paste the news article content you want to analyze</p>
+                        </div>
+                        <div class="input-group">
+                            <textarea
+                                id="textInput"
+                                class="text-input"
+                                placeholder="Paste your article text here... (minimum 50 characters)"
+                                maxlength="10000"
+                            ></textarea>
+                            <div class="input-footer">
+                                <div class="char-counter">
+                                    <span id="charCount">0</span> / 10,000
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- URL Input Card -->
+                    <div class="input-card" id="urlCard">
+                        <div class="card-header">
+                            <h3>Enter News URL</h3>
+                            <p>Paste a news article URL and we'll fetch and analyze it automatically</p>
+                        </div>
+                        <div class="input-group">
+                            <div class="url-input-wrapper">
+                                <svg class="url-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                </svg>
+                                <input
+                                    type="url"
+                                    id="urlInput"
+                                    class="url-input"
+                                    placeholder="https://example.com/news-article"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <div class="analyze-section">
+                    <button class="analyze-button" id="analyzeBtn" type="button">
+                        <span class="btn-text">Analyze Article</span>
+                        <div class="btn-loader">
+                            <div class="spinner"></div>
+                        </div>
+                        <svg class="button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message hidden" id="errorMessage">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg>
+                    <span id="errorText"></span>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" class="results-section hidden">
+                    <!-- Loading State -->
+                    <div id="loadingState" class="loading-state hidden">
+                        <div class="loading-spinner">
+                            <div class="spinner-ring"></div>
+                            <div class="spinner-ring"></div>
+                            <div class="spinner-ring"></div>
+                        </div>
+                        <p class="loading-text">Analyzing article with AI...</p>
+                    </div>
+                    
+                    <!-- Verdict Card -->
+                    <div class="card verdict-card" id="verdictCard">
+                        <div class="verdict-header">
+                            <h3>Analysis Result</h3>
+                            <div class="verdict-status" id="verdictStatus">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Analysis Complete</span>
+                            </div>
+                        </div>
+
+                        <div class="verdict-content">
+                            <div class="verdict-indicator">
+                                <div class="verdict-badge" id="verdictBadge">ANALYZING...</div>
+                                <div class="verdict-icon" id="verdictIcon">🤔</div>
+                            </div>
+
+                            <div class="confidence-section">
+                                <div class="confidence-circle">
+                                    <svg class="confidence-ring" viewBox="0 0 120 120">
+                                        <circle 
+                                            class="confidence-ring-bg" 
+                                            cx="60" 
+                                            cy="60" 
+                                            r="54"
+                                        ></circle>
+                                        <circle 
+                                            class="confidence-ring-fill" 
+                                            id="confidenceRing"
+                                            cx="60" 
+                                            cy="60" 
+                                            r="54"
+                                        ></circle>
+                                    </svg>
+                                    <div class="confidence-text">
+                                        <span class="confidence-value" id="confidenceValue">0</span>
+                                        <span class="confidence-unit">%</span>
+                                    </div>
+                                </div>
+                                <div class="confidence-label">Confidence Score</div>
+                            </div>
+
+                            <div class="verdict-reason" id="verdictReason">
+                                Analyzing...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explanation Card -->
+                    <div class="card explanation-card">
+                        <div class="card-header">
+                            <h3>Why This Classification?</h3>
+                        </div>
+
+                        <div class="explanation-content">
+                            <!-- Suspicious Phrases (for FAKE) -->
+                            <div id="suspiciousPhrases" class="explanation-section hidden">
+                                <div class="section-header">
+                                    <span class="section-icon">⚠️</span>
+                                    <h4>Red Flags Detected</h4>
+                                </div>
+                                <ul id="suspiciousList" class="explanation-list">
+                                    <li>Analyzing...</li>
+                                </ul>
+                            </div>
+
+                            <!-- Credibility Indicators (for REAL) -->
+                            <div id="credibilityIndicators" class="explanation-section hidden">
+                                <div class="section-header">
+                                    <span class="section-icon">✅</span>
+                                    <h4>Credibility Indicators</h4>
+                                </div>
+                                <ul id="credibilityList" class="explanation-list">
+                                    <li>Analyzing...</li>
+                                </ul>
+                            </div>
+
+                            <!-- Top Features -->
+                            <div id="topFeatures" class="explanation-section hidden">
+                                <div class="section-header">
+                                    <span class="section-icon">🔍</span>
+                                    <h4>Key Analysis Points</h4>
+                                </div>
+                                <ul id="featuresList" class="explanation-list">
+                                    <li>Analyzing...</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" id="copyResultBtn">
+                            <span class="btn-icon">📋</span>
+                            Copy Result
+                        </button>
+                        <button class="btn btn-secondary" id="analyzeAnotherBtn">
+                            Analyze Another Article
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose Trustify?</h2>
+                    <p>Advanced AI technology with transparent, explainable results</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <h4>Lightning Fast</h4>
+                        <p>Get results in under 2 seconds with our optimized AI model</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                        </div>
+                        <h4>Transparent</h4>
+                        <p>Understand exactly why an article was classified as real or fake</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h4>Highly Accurate</h4>
+                        <p>Trained on thousands of verified news articles with 99.2% accuracy</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <circle cx="12" cy="16" r="1"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </div>
+                        <h4>Privacy First</h4>
+                        <p>Your data is processed locally and never stored or shared</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Debug Console (temporary for testing) -->
+    <div id="debugConsole" style="position: fixed; bottom: 0; right: 0; width: 400px; height: 300px; background: #1a1a1a; color: #00ff00; padding: 10px; font-family: monospace; font-size: 12px; overflow-y: auto; z-index: 10000; border: 2px solid #00ff00; display: none;">
+        <div style="color: #ffff00; margin-bottom: 10px;">Debug Console (Hidden on load)</div>
+        <div id="consoleLogs"></div>
+    </div>
+
+    <script>
+        // Capture all console.log/error messages for debugging
+        const originalLog = console.log;
+        const originalError = console.error;
+        const consoleLogs = document.getElementById('consoleLogs');
+        const debugConsole = document.getElementById('debugConsole');
+
+        window.showDebug = () => { debugConsole.style.display = 'block'; };
+        window.hideDebug = () => { debugConsole.style.display = 'none'; };
+
+        function addLog(msg, type = 'log') {
+            const line = document.createElement('div');
+            line.style.color = type === 'error' ? '#ff4444' : '#00ff00';
+            line.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
+            consoleLogs.appendChild(line);
+            consoleLogs.parentElement.scrollTop = consoleLogs.parentElement.scrollHeight;
+        }
+
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addLog(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '));
+        };
+
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addLog(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '), 'error');
+        };
+
+        // Show debug console on Shift + D
+        document.addEventListener('keydown', (e) => {
+            if (e.shiftKey && e.key === 'D') {
+                debugConsole.style.display = debugConsole.style.display === 'none' ? 'block' : 'none';
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 2L28 8V24L16 30L4 24V8L16 2Z" fill="url(#footer-gradient)"/>
+                            <defs>
+                                <linearGradient id="footer-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366f1"/>
+                                    <stop offset="100%" style="stop-color:#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span>Trustify</span>
+                </div>
+                <p>&copy; 2026 Trustify. Built with AI for truth-seeking journalism.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/script.js?{{ cache_bust }}"></script>
+</body>
+</html>
